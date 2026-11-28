@@ -1,0 +1,16 @@
+{
+  "kitchen_note": "All items are made in a shared kitchen that also handles tree nuts, peanuts, sesame, wheat, milk, egg and soy. We cannot guarantee any item is free of an allergen.",
+  "items": [
+    { "id": "butter-croissant", "name": "Butter Croissant", "category": "pastry", "price": 4.75, "ingredients": ["flour", "butter", "milk", "egg", "sugar", "yeast"], "allergens": ["wheat", "milk", "egg"] },
+    { "id": "almond-croissant", "name": "Almond Croissant", "category": "pastry", "price": 5.50, "ingredients": ["flour", "butter", "almond cream", "egg", "sugar"], "allergens": ["wheat", "milk", "egg", "tree_nuts"] },
+    { "id": "pain-au-chocolat", "name": "Pain au Chocolat", "category": "pastry", "price": 5.25, "ingredients": ["flour", "butter", "dark chocolate", "egg", "soy lecithin"], "allergens": ["wheat", "milk", "egg", "soy"] },
+    { "id": "morning-glory-muffin", "name": "Morning Glory Muffin", "category": "pastry", "price": 4.25, "ingredients": ["flour", "carrot", "apple", "raisins", "walnuts", "egg", "cinnamon"], "allergens": ["wheat", "egg","tree_nuts"] },
+    { "id": "cinnamon-roll", "name": "Cinnamon Roll", "category": "pastry", "price": 4.95, "ingredients": ["flour", "butter", "milk", "egg", "cinnamon", "cream cheese"], "allergens": ["wheat", "milk", "egg"] },
+    { "id": "bagels-dozen", "name": "Bagels (dozen, mixed)", "category": "bread", "price": 18.00, "ingredients": ["flour", "malt", "sesame", "poppy seed"], "allergens": ["wheat", "sesame"] },
+    { "id": "sourdough-loaf", "name": "Country Sourdough Loaf", "category": "bread", "price": 9.00, "ingredients": ["flour", "water", "salt", "levain"], "allergens": ["wheat"] },
+    { "id": "baguette", "name": "Baguette", "category": "bread", "price": 4.50, "ingredients": ["flour", "water", "salt", "yeast"], "allergens": ["wheat"] },
+    { "id": "seeded-rye", "name": "Seeded Rye Loaf", "category": "bread", "price": 9.50, "ingredients": ["rye flour", "wheat flour", "sesame", "sunflower seeds"], "allergens": ["wheat", "sesame"] },
+    { "id": "flourless-chocolate-cake", "name": "Flourless Chocolate Cake (slice)", "category": "cake", "price": 6.50, "ingredients": ["dark chocolate", "butter", "egg", "sugar"], "allergens": ["milk", "egg"] },
+    { "id": "birthday-cake", "name": "Vanilla Birthday Cake (8-inch)", "category": "cake", "price": 42.00, "ingredients": ["flour", "butter", "milk", "egg", "sugar", "vanilla"], "allergens": ["wheat", "milk", "egg"] }
+  ]
+}

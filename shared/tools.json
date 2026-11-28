@@ -1,0 +1,15 @@
+[
+  {
+    "name": "check_pickup_slots",
+    "description": "Look up open pickup slots for a bakery location on a given date. Returns whether the location is closed that day and up to 8 open slot start times (local time, HH:MM, 24-hour), starting at or after `earliest` if provided.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location_id": { "type": "string", "description": "Location id, e.g. lincoln-park or pearl-district." },
+        "date": { "type": "string", "description": "Pickup date, YYYY-MM-DD." },
+        "earliest": { "type": "string", "description": "Optional earliest local time to return, HH:MM 24-hour." }
+      },
+      "required": ["location_id", "date"]
+    }
+  }
+]

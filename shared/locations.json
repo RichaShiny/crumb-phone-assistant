@@ -1,0 +1,30 @@
+{
+  "lincoln-park": {
+    "name": "Crumb & Co. Lincoln Park",
+    "address": "2150 N Halsted St, Chicago, IL",
+    "timezone": "America/Chicago",
+    "hours": {
+      "monday": null,
+      "tuesday": ["07:00", "18:00"],
+      "wednesday": ["07:00", "18:00"],
+      "thursday": ["07:00", "18:00"],
+      "friday": ["07:00", "18:00"],
+      "saturday": ["08:00", "18:00"],
+      "sunday": ["08:00", "15:00"]
+    }
+  },
+  "pearl-district": {
+    "name": "Crumb & Co. Pearl District",
+    "address": "1120 NW Couch St, Portland, OR",
+    "timezone": "America/Los_Angeles",
+    "hours": {
+      "monday": ["07:00", "19:00"],
+      "tuesday": ["07:00", "19:00"],
+      "wednesday": ["07:00", "19:00"],
+      "thursday": ["07:00", "19:00"],
+      "friday": ["07:00", "19:00"],
+      "saturday": ["07:00", "19:00"],
+      "sunday": ["08:00", "16:00"]
+    }
+  }
+}
