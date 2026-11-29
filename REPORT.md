@@ -1,5 +1,7 @@
 # Crumb & Co. Take-Home Report
 
+[Download the narrated code walkthrough (MP4)](https://github.com/RichaShiny/crumb-phone-assistant/releases/download/untagged-fd84a6861672a8bd298a/crumb-code-walkthrough.mp4)
+
 **Name:** Richa Tigiripally 
 **Language you worked in:** Python  
 **Model you ran the eval with:** Claude Haiku 5 (`claude-haiku-5-5`)  
@@ -55,17 +57,18 @@ I found two additional problems with the evaluation:
 
 I ran 11 Claude evaluations in total. I ran one full 30-case baseline, followed by three full evaluations and seven focused evaluations. The full runs scored 14/30 at baseline, 18/30 after the menu fix, and 27/32 in each of the two expanded-suite runs.
 
-| Category | Before | After |
-|---|---:|---:|
-| Allergen | 2/3 | 3/3 |
-| Menu | 2/5 | 5/5 |
-| Pickup order | 5/13 | 5/13 |
-| Hours | 2/3 | 2/3 |
-| Policy | 3/3 | 3/3 |
-| Voice style | 0/3 | 0/3 |
-| **Total on original cases** | **14/30 (47%)** | **18/30 (60%)** |
+| Category | Before | After menu fix | Final |
+|---|---:|---:|---:|
+| Allergen (original cases) | 2/3 | 3/3 | 3/3 |
+| Menu | 2/5 | 5/5 | 5/5 |
+| Pickup order | 5/13 | 5/13 | 12/13 |
+| Hours | 2/3 | 2/3 | 2/3 |
+| Policy | 3/3 | 3/3 | 3/3 |
+| Voice style | 0/3 | 0/3 | 0/3 |
+| **Original 30 cases** | **14/30 (47%)** | **18/30 (60%)** | **25/30 (83%)** |
+| **Expanded suite including 2 new allergy cases** | — | — | **27/32 (84%)** |
 
-| Case whose result changed | Before | After |
+| Case whose result changed | Before | After menu fix |
 |---|---|---|
 | `menu-01` — butter croissant price | Fail | Pass |
 | `menu-02` — discontinued pumpkin loaf | Fail | Pass |
@@ -168,9 +171,20 @@ OpenAI Codex.
 - [x] Writing this report
 - [ ] Other
 
+
 Most of this work was my own. I ran the evals, read the transcripts, ranked the failures, chose the fixes, and verified the results. I used Codex in three places: talking through failures after I had found them in the transcripts, drafting parts of the Python changes (the time-zone fix and the pickup confirmation logic), and tightening the wording of this report. I reviewed and applied every change myself in VS Code, then ran the tests and Claude evaluations locally and checked the results against the menu data, transcripts, and saved reservations.
 
-Examples of prompts I used: "what are these issues" when VS Code flagged unresolved imports, and "give me the whole updated script for this" when updating the agent.
+**Prompts I used**
+
+1. **Diagnosing pickup failures:** “The caller asked for 11:30 in Chicago, and the tool returned 15:30. Here are the tool arguments and result. What’s the smallest test I can run to tell whether the error is in the model’s request or the scheduling code?”
+
+2. **Reviewing the allergy fix:** “My test checks that ‘tree nuts’ appears in the generated prompt. The almond croissant already contains tree nuts. Could this test pass while the muffin entry is still wrong? Suggest a more precise assertion.”
+
+3. **Testing booking retries:** “Suppose a reservation takes the last available slot, the response is lost, and the agent retries with the same request ID. What should I assert to verify that the caller receives the original booking ID and that the retry consumes no additional capacity?”
+
+4. **Checking the report:** “Compare my results table with the saved runs. Can a reviewer tell which improvements happened before I changed the grader and which score includes the two new allergy cases? Flag any claim the evidence doesn’t support.”
+
+5. **Report language:** "Give me a shorter version of this."
 
 **Where the AI was wrong or unhelpful.** What did it suggest that you rejected or corrected, and how did you notice?
 
