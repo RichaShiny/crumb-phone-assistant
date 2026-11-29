@@ -1,6 +1,9 @@
 # Crumb & Co. Phone Assistant
 
-**[Watch the narrated video walkthrough on Loom](https://www.loom.com/share/9cd6b0ea756c473499360608b71eab4f)**
+## Submission
+
+- [Read my take-home report](REPORT.md) for my findings, changes, and evaluation results.
+- [Watch my narrated code walkthrough](https://www.loom.com/share/9cd6b0ea756c473499360608b71eab4f).
 
 Crumb & Co. is a (fictional) neighborhood bakery chain with two locations: Lincoln Park in Chicago and Pearl District in Portland. Guests call a phone assistant, "Crumbs", to ask questions (hours, menu, prices, allergens) and to place pickup orders.
 
