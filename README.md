@@ -1,5 +1,7 @@
 # Crumb & Co. Phone Assistant
 
+**[Watch the narrated video walkthrough on Loom](https://www.loom.com/share/9cd6b0ea756c473499360608b71eab4f)**
+
 Crumb & Co. is a (fictional) neighborhood bakery chain with two locations: Lincoln Park in Chicago and Pearl District in Portland. Guests call a phone assistant, "Crumbs", to ask questions (hours, menu, prices, allergens) and to place pickup orders.
 
 This repo contains a small version of that assistant and an eval set of labeled calls. Your job is to find out how well it works, make it better, and make the eval better.
