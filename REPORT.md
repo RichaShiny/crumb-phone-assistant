@@ -1,6 +1,6 @@
 # Crumb & Co. Take-Home Report
 
-[Download the narrated code walkthrough (MP4)](https://github.com/RichaShiny/crumb-phone-assistant/releases/download/untagged-fd84a6861672a8bd298a/crumb-code-walkthrough.mp4)
+[Online version of the video walkthrough](https://www.loom.com/share/9cd6b0ea756c473499360608b71eab4f) · [Download the walkthrough (MP4)](https://github.com/RichaShiny/crumb-phone-assistant/releases/download/walkthrough-v1/crumb-code-walkthrough.mp4)
 
 **Name:** Richa Tigiripally 
 **Language you worked in:** Python  
@@ -176,15 +176,31 @@ Most of this work was my own. I ran the evals, read the transcripts, ranked the 
 
 **Prompts I used**
 
-1. **Diagnosing pickup failures:** “The caller asked for 11:30 in Chicago, and the tool returned 15:30. Here are the tool arguments and result. What’s the smallest test I can run to tell whether the error is in the model’s request or the scheduling code?”
 
-2. **Reviewing the allergy fix:** “My test checks that ‘tree nuts’ appears in the generated prompt. The almond croissant already contains tree nuts. Could this test pass while the muffin entry is still wrong? Suggest a more precise assertion.”
+### Prompt 1
 
-3. **Testing booking retries:** “Suppose a reservation takes the last available slot, the response is lost, and the agent retries with the same request ID. What should I assert to verify that the caller receives the original booking ID and that the retry consumes no additional capacity?”
+Okay so the caller asked for 11:30 in Chicago, but the tool returned 15:30. I've added the tool arguments and the output here. How do I figure out if Claude is sending the wrong request or if there's something wrong with my scheduling code? Is there a simple test I can run?
 
-4. **Checking the report:** “Compare my results table with the saved runs. Can a reviewer tell which improvements happened before I changed the grader and which score includes the two new allergy cases? Flag any claim the evidence doesn’t support.”
+### Prompt 2
 
-5. **Report language:** "Give me a shorter version of this."
+Wait, my test is checking for tree nuts in the entire prompt, but the almond croissant already has tree nuts in it. Wouldn't the test pass even if the muffin's info is wrong? How do I make sure it's actually checking the muffin?
+
+### Prompt 3
+
+What happens if someone books the last available spot, the response gets lost, and the agent tries again with the same request ID? How do I test that they get their original booking ID back and that it doesn't take up another spot?
+
+### Prompt 4
+
+Can you go through my results table and cross-check it with the saved runs? I wanna make sure it's clear what actually improved before I changed the grader and which score includes the two extra allergy cases. Also, point out anything I'm claiming that isn't backed up by the results.
+
+### Prompt 5
+
+Give me a shorter version of this."(I used this a lot to shorten or rephrase sentences for the report)
+
+### prompt 6
+
+When requesting the submission for review, I specified “only check don’t make any changes”
+
 
 **Where the AI was wrong or unhelpful.** What did it suggest that you rejected or corrected, and how did you notice?
 
@@ -203,3 +219,5 @@ For reservations, I tested two callers competing for the last spot and a retry a
 I ranked the allergen error first even though the grader marked `allergen-02` as passing. I found it by reading the transcript, not from the score.
 
 I also decided to extend the pickup work after finishing the menu fix. The Chicago example shaped that decision: the assistant had sent the correct store, date, and time, yet the tool returned the wrong slot, so a prompt change alone wouldn't fix it. I wanted to verify the whole path, from the caller's request to the time they heard and, for a booking, the reservation the bakery could retrieve. Codex helped draft parts of the implementation. I checked each step against the direct tool result, the caller-facing reply, and the saved database row.
+
+
